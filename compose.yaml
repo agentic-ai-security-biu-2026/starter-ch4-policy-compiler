@@ -1,0 +1,13 @@
+services:
+  compiler:
+    image: docker.io/library/python:3.12-slim
+    command: ["python", "-c", "print('ch3 compiler stub'); import time; time.sleep(3600)"]
+    volumes: ["./policies:/policies"]
+  agent:
+    image: docker.io/library/python:3.12-slim
+    command: ["python", "-c", "print('ch3 agent-under-policy stub'); import time; time.sleep(3600)"]
+    depends_on: [compiler]
+  tester:
+    image: docker.io/library/python:3.12-slim
+    profiles: ["test"]
+    command: ["python", "-c", "print('ch3 policy test stub')"]
