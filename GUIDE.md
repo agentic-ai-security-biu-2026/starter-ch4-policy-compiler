@@ -1,4 +1,4 @@
-# Student guide — Ch3 Policy Compiler
+# Student guide — Ch4 Policy Compiler
 
 **Difficulty:** 3–4 · **Kickoff:** 13 Dec 2026 · **Deadline:** 22 Dec 2026, 23:59 · Tag: `submission-v1`
 
@@ -9,7 +9,7 @@ Governance is written in English; agents need **enforceable controls**. Inspired
 You take natural-language security policies, compile them into structured risk/control objects, **enforce** them against a running agent/tool harness, and **prove** enforcement (tests or traces). Bonus: generate automated tests from the policy.
 
 **In scope:** parsing/structuring policy, mapping to controls (allow/deny tools, data classes, rate limits), enforcement hooks, evidence.  
-**Out of scope:** replacing Ch2’s hop broker (you may *emit* hop rules as compiled output); pure essay without running enforcement.
+**Out of scope:** replacing Ch3’s hop broker (you may *emit* hop rules as compiled output); pure essay without running enforcement.
 
 ## 2. What we expect
 
@@ -33,8 +33,8 @@ You take natural-language security policies, compile them into structured risk/c
 ## 4. Setup & install
 
 ```bash
-git clone https://github.com/agentic-ai-security-biu-2026/starter-ch3-policy-compiler.git
-cd starter-ch3-policy-compiler
+git clone https://github.com/agentic-ai-security-biu-2026/starter-ch4-policy-compiler.git
+cd starter-ch4-policy-compiler
 cp .env.example .env
 podman compose up --build
 # e.g. podman compose run --rm compiler policies/sample.md

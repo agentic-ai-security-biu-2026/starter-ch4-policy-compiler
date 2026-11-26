@@ -1,4 +1,4 @@
-# Submit — Ch3
+# Submit — Ch4
 
 - [ ] ≥2 NL policies → structured controls → enforced on harness  
 - [ ] `SCENARIO.md` completed  
