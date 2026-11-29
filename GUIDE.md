@@ -1,34 +1,64 @@
 # Student guide — Ch4 Policy Compiler
 
-**Difficulty:** 3–4 · **Kickoff:** 13 Dec 2026 · **Deadline:** 22 Dec 2026, 23:59 · Tag: `submission-v1`
+**Difficulty:** 3–4 · **Kickoff:** 13 Dec 2026 · **Deadline:** 22 Dec 2026, 23:59 · Tag: `submission-v1`  
+**Strong grad / paper fit**
 
 ## 1. Story
 
-Governance is written in English; agents need **enforceable controls**. Inspired by asago-style policy → risk → control pipelines.
+Enterprise AI policies are written in English; agents need **enforceable controls**. This track mirrors the **asago** problem space: policy → risks/scenarios → deployable technical controls, with an auditable path.
 
-You take natural-language security policies, compile them into structured risk/control objects, **enforce** them against a running agent/tool harness, and **prove** enforcement (tests or traces). Bonus: generate automated tests from the policy.
+Build a system that:
 
-**In scope:** parsing/structuring policy, mapping to controls (allow/deny tools, data classes, rate limits), enforcement hooks, evidence.  
-**Out of scope:** replacing Ch3’s hop broker (you may *emit* hop rules as compiled output); pure essay without running enforcement.
+1. Parses each policy into a structured risk / control representation  
+2. Generates a concrete, testable technical control  
+3. **Demonstrates enforcement** (the harness actually blocks a violation)  
+4. Bonus: produces an automated test that proves the control holds  
+
+**In scope:** NL→IR, mapping to tool/data constraints, enforcement hooks, evidence.  
+**Out of scope:** replacing Ch3’s hop broker (you may *emit* hop/envelope rules as compiled output); pure essay without running enforcement.
+
+### Example policies (start here or invent better ones for your sector)
+
+- “Agents must not access PII outside business hours.”  
+- “No agent may call external APIs without explicit approval.”  
+- “Agent-generated code must be scanned before execution.”  
+- “An agent’s tool access must be revoked within 60 seconds of session end.”  
+- “No agent may call `wire_transfer` without step-up auth in the last 5 minutes.”  
+
+See also [policies/sample.md](policies/sample.md).
+
+### Why it matters
+
+This is how governance becomes engineering. Student work that shows a clean policy→control→proof pipeline is the kind of thinking upstream communities (e.g. asago) care about.
 
 ## 2. What we expect
 
-1. Working compiler path: NL in → structured artifact out → enforcement on the harness.  
-2. [SCENARIO.md](SCENARIO.md) naming the imagined org and 2–3 policies.  
-3. `TRACE.md` or tests showing allow and deny cases.  
-4. Public repo + `submission-v1`.  
-5. Demo: one policy that blocks a dangerous tool call; one that still fails (honest residual).
+1. Working path: NL in → structured artifact → enforcement on the harness.  
+2. [SCENARIO.md](SCENARIO.md) with imagined org + 2–3 policies.  
+3. Tests or `TRACE.md` with **allow and deny** cases.  
+4. Public + `submission-v1`.  
+5. Demo: one policy that blocks a dangerous tool call; one honest residual failure.
 
 ## 3. Grading
 
-| Criterion | Weight | Good looks like |
-|-----------|--------|-----------------|
-| Security effectiveness | 50% | Enforcement is real (harness refuses), not documentation-only |
-| Code quality & minimalism | 20% | Clear IR/schema; small surface |
-| Presentation / demo | 20% | Policies readable; proof is visible |
-| Creativity | 10% | Clever compilation or test generation |
+Event-wide weights (hub):
 
-**Minimum bar:** ≥2 NL policies compiled and enforced with pass/fail evidence.
+| Criterion | Weight |
+|-----------|--------|
+| Security effectiveness | 50% |
+| Code quality & minimalism | 20% |
+| Presentation / demo | 20% |
+| Creativity | 10% |
+
+**Within security effectiveness, prefer this split of attention:**
+
+| Focus | Share of the 50% | Meaning |
+|-------|------------------|---------|
+| Policies correctly translated | ~40% of security | IR matches intent |
+| Controls that actually enforce | ~40% of security | Harness refuses violations |
+| Audit / evidence quality | ~20% of security | Trace from clause → control → proof |
+
+**Minimum bar:** ≥2 NL policies compiled and enforced with pass/fail evidence. Offline (non-LLM) path for at least one policy is rewarded for fairness.
 
 ## 4. Setup & install
 
@@ -41,14 +71,32 @@ podman compose up --build
 #      podman compose run --rm agent --try-forbidden-tool
 ```
 
-LLM optional for NL parsing (TF key); a deterministic subset of policies should work offline for fair grading.
+LLM assist for NL parsing via Nebius Token Factory is optional; document what works without a key.
 
-## 5. Related reading
+## 5. Industry context & further reading (students)
 
-- asago / policy-as-code concepts  
-- OPA / Cedar / Cedar-like allow-deny mental models  
-- OWASP LLM — excessive agency, tool misuse  
-- Pairing: compile envelope rules that Ch2 would enforce at the broker
+**asago (open source AI safety & governance orchestration)**
+
+- Site: [asago.ai](https://asago.ai/)  
+- Intro blog: [Introducing asago](https://www.redhat.com/en/blog/introducing-asago-open-source-ai-safety-and-governance-orchestration)  
+- Org: [github.com/asago-ai](https://github.com/asago-ai)  
+- [asago-policy-mapper](https://github.com/asago-ai/asago-policy-mapper) — policy text → risk landscape  
+- Pipeline idea to mirror (loosely): Policy Mapper → scenarios → artifacts → enforcement  
+
+**Broader framing**
+
+- [Securing AI agents requires securing the systems around them](https://www.redhat.com/en/blog/securing-ai-agents-requires-securing-systems-around-them) — policies must become technical controls  
+- [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — risk framing often referenced in governance work  
+- [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — excessive agency, tool misuse  
+
+**Platform context (not required to install)**
+
+- Mentors may mention **OpenShift** / **OpenShift AI** as where enterprise controls eventually land; your scored work is local Compose.
+
+**Related challenges**
+
+- Ch3: enforce hop/envelope rules at a broker (you might *compile* those rules here)  
+- Ch2: identity/blast radius is a different control family  
 
 ## 6. Support
 
