@@ -24,12 +24,15 @@ Build a system that:
 - “Agent-generated code must be scanned before execution.”  
 - “An agent’s tool access must be revoked within 60 seconds of session end.”  
 - “No agent may call `wire_transfer` without step-up auth in the last 5 minutes.”  
+- “`send_mail` / consequential writes require human approval.”  
+- “New skills/tools install fail-closed until reviewed (provenance visible).”  
+- “Agent filesystem write is limited to `/workspace/out`; egress only to allowlisted hosts.”  
 
-See also [policies/sample.md](policies/sample.md).
+See also [policies/sample.md](policies/sample.md) — including OpenShell-*shaped* declarative stubs you may compile toward.
 
 ### Why it matters
 
-This is how governance becomes engineering. Student work that shows a clean policy→control→proof pipeline is the kind of thinking upstream communities (e.g. asago) care about.
+This is how governance becomes engineering. Student work that shows a clean policy→control→proof pipeline is the kind of thinking upstream communities (e.g. asago) care about. Enterprise agent platforms also push **authority that is legible**: which workload, which data, which actions need approval, what evidence remains ([Harness, meet sandbox…](https://research.redhat.com/blog/article/harness-meet-sandbox-what-openclaw-teaches-us-about-ai-agent-boundaries-for-enterprise/)).
 
 ## 2. What we expect
 
@@ -85,13 +88,14 @@ LLM assist for NL parsing via Nebius Token Factory is optional; document what wo
 
 **Broader framing**
 
+- [Harness, meet sandbox…](https://research.redhat.com/blog/article/harness-meet-sandbox-what-openclaw-teaches-us-about-ai-agent-boundaries-for-enterprise/) — declarative runtime policy (paths/process/egress), skill provenance, HITL  
 - [Securing AI agents requires securing the systems around them](https://www.redhat.com/en/blog/securing-ai-agents-requires-securing-systems-around-them) — policies must become technical controls  
 - [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — risk framing often referenced in governance work  
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — excessive agency, tool misuse  
 
 **Platform context (not required to install)**
 
-- Mentors may mention **OpenShift** / **OpenShift AI** as where enterprise controls eventually land; your scored work is local Compose.
+- Mentors may mention **OpenShift** / **OpenShift AI** / **OpenShell** as where enterprise controls eventually land; your scored work is local Compose — no upstream OpenShell dependency required.
 
 **Related challenges**
 
