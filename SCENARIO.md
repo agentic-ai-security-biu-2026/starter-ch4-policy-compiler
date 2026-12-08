@@ -1,4 +1,4 @@
-# Scenario card — Ch4 (required)
+# Scenario card — Challenge#4 (required)
 
 1. **Imagined organization** (sector + size): e.g. mid-size hospital IT, regional bank, ministry digital service  
 2. **Policy 1** (paste NL + intended control):  

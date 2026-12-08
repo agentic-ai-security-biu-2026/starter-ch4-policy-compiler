@@ -1,4 +1,4 @@
-# Student guide — Ch4 Policy Compiler
+# Student guide — Challenge#4 Policy Compiler
 
 **Difficulty:** 3–4 · **Kickoff:** 13 Dec 2026 · **Deadline:** 22 Dec 2026, 23:59 · Tag: `submission-v1`  
 **Strong grad / paper fit**
@@ -15,7 +15,7 @@ Build a system that:
 4. Bonus: produces an automated test that proves the control holds  
 
 **In scope:** NL→IR, mapping to tool/data constraints, enforcement hooks, evidence.  
-**Out of scope:** replacing Ch3’s hop broker (you may *emit* hop/envelope rules as compiled output); pure essay without running enforcement.
+**Out of scope:** replacing Challenge#3’s hop broker (you may *emit* hop/envelope rules as compiled output); pure essay without running enforcement.
 
 ### Example policies (start here or invent better ones for your sector)
 
@@ -93,14 +93,23 @@ LLM assist for NL parsing via Nebius Token Factory is optional; document what wo
 - [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — risk framing often referenced in governance work  
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — excessive agency, tool misuse  
 
+**Optional Red Hat demo workshops** (pattern labs — **not** required for scoring; do **not** attack shared workshop clusters)
+
+Access: event workshop landing page when organizers publish it. Docs are public now.
+
+| When | Why (for Challenge#4) | Workshop / docs |
+|------|----------------|-----------------|
+| **Before** you design the NL→IR→enforce pipeline (45–90 min) | See **policy outside the model**: MCP Gateway team isolation / authn, **tool-approval** gates, and **ApprovalPolicy** (analysis auto vs execution manual) — closest live analog to “English intent → binding control + human gate” | [OpenShift 5 First Look](https://rhpds.github.io/ocp5-first-look-lab/modules/index.html) — **MCP Gateway** + **Agentic Troubleshooting** (HITL execute) + appendix on ApprovalPolicy. Lab **includes a provisioned LLM** (Lightspeed / opencode); your compiler’s optional NL parse still uses Nebius TF / offline path per GUIDE. |
+| **Skip unless** mentors point you there | DiD is credential/network/ACS focused — weak fit for policy-compiler scoring | [Defense in Depth on ROSA](https://rhpds.github.io/secure-workload-identity-management-showroom) — only if you want ACS “policy” vocabulary; **no lab LLM**. |
+
 **Platform context (not required to install)**
 
 - Mentors may mention **OpenShift** / **OpenShift AI** / **OpenShell** as where enterprise controls eventually land; your scored work is local Compose — no upstream OpenShell dependency required.
 
 **Related challenges**
 
-- Ch3: enforce hop/envelope rules at a broker (you might *compile* those rules here)  
-- Ch2: identity/blast radius is a different control family  
+- Challenge#3: enforce hop/envelope rules at a broker (you might *compile* those rules here)  
+- Challenge#2: identity/blast radius is a different control family  
 
 ## 6. Support
 
